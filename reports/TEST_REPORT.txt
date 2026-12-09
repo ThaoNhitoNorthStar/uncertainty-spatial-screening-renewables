@@ -1,0 +1,10 @@
+IEDE Source Code Release 1.0.0
+Date: 2026-11-23
+
+Command:
+PYTHONPATH=src python -m unittest discover -s tests -v
+
+Result: 8 tests run; 8 passed; 0 failed; 0 errors.
+Additional check: python -m compileall -q src tests — PASS.
+
+Scope: supplied unit tests only. Not an end-to-end pipeline test, empirical model validation, spatial validation or ecological validation.

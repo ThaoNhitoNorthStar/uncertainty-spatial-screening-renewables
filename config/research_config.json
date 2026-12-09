@@ -1,0 +1,65 @@
+{
+  "release": {
+    "name": "IEDE Source Code Release",
+    "version": "1.0.0",
+    "status": "source-code snapshot; not a full empirical reproduction package"
+  },
+  "study_scope": {
+    "operational_extent_bbox_wgs84": {
+      "west": 97.0,
+      "east": 110.0,
+      "south": 8.0,
+      "north": 23.5
+    },
+    "administrative_filter": ["TH", "LA", "KH", "VN"],
+    "h3_resolution_design_setting": 7,
+    "focal_taxa": {
+      "mekong_giant_catfish": "Pangasianodon gigas",
+      "eastern_sarus_crane": "Antigone antigone sharpii",
+      "asian_elephant": "Elephas maximus"
+    },
+    "worldclim": {
+      "version": "2.1",
+      "variables": "BIO1-BIO19",
+      "configured_resolution": "5 arc-minutes",
+      "baseline_period": "1970-2000",
+      "verification_status": "configuration recorded; source rasters and extracted values not independently verified"
+    },
+    "seasonal_windows": {
+      "flood": "2023-07-01/2023-10-31",
+      "dry": "2024-01-01/2024-04-30",
+      "indices": ["NDVI", "NDWI"],
+      "verification_status": "raw MODIS HDF and QA inputs not included in this release"
+    }
+  },
+  "implementation_defaults": {
+    "random_seed": 42,
+    "spatial_block_km_default": 50.0,
+    "spatial_cv_splits_default": 5,
+    "max_background_rows_default": 30000,
+    "record_density_kde_bandwidth_m": 25000.0,
+    "fuzzy_cmeans": {
+      "fuzzifier_m": 2.0,
+      "max_iterations": 250,
+      "tolerance": 0.00001,
+      "seasonal_default_k_values": [2, 3, 4, 5, 6],
+      "seasonal_seeds": [11, 23, 42],
+      "sample_cells": 5000,
+      "spatial_lambda": 0.25
+    },
+    "transfer_background_sample_max": 30000,
+    "jenks_default_classes": 3,
+    "h3_resolution": 7
+  },
+  "input_filenames_expected_by_workflow": {
+    "background": "background_env.csv",
+    "seasonal": "seasonal_ndvi_ndwi_merged.csv",
+    "mekong_giant_catfish": "mekong_giant_catfish_presence_env.csv",
+    "eastern_sarus_crane": "eastern_sarus_crane_presence_env.csv",
+    "asian_elephant": "asian_elephant_presence_env.csv",
+    "boundary": "boundaries/clv_provinces.gpkg"
+  },
+  "data_included": false,
+  "notebook_included": false,
+  "end_to_end_pipeline_claimed": false
+}
